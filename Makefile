@@ -16,5 +16,8 @@ lint:
 smoke:
 	@bash tests/smoke_build_usb.sh
 
-test: validate lint smoke
+test: validate lint smoke case-test
 	@echo "[ok] all checks passed"
+
+case-test:
+	@bash tests/test_case_id_validation.sh

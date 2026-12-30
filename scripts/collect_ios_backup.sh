@@ -65,6 +65,7 @@ done
 
 [[ -n "$OUTPUT_ROOT" ]] || { print_help; usage_die "--output-root required"; }
 [[ -n "$CASE_ID"     ]] || { print_help; usage_die "--case-id required"; }
+validate_case_id "$CASE_ID"
 [[ -d "$OUTPUT_ROOT" ]] || usage_die "output-root not found: $OUTPUT_ROOT"
 
 require_cmd ideviceinfo idevicepair idevicebackup2
@@ -132,6 +133,7 @@ fi
 # --- backup encryption setup --------------------------------------------
 if [[ -n "$ENC_PASSWORD" ]]; then
   log_info "checking current backup encryption state via 'idevicebackup2 backup encryption' API"
+  log_warn "The encryption password is passed as a command-line argument; it may be visible in process listings and shell history. Prefer a secure prompt/file and document it in the case file."
   if idevicebackup2 "${UDID_ARG[@]}" encryption on "$ENC_PASSWORD" >>"$LOG_FILE" 2>&1; then
     log_info "enabled backup encryption with provided password (record this password in the case file)."
   else

@@ -94,6 +94,15 @@ require_cmd() {
 
 # --- argument helpers --------------------------------------------------------
 
+# validate_case_id <id>
+# Case IDs become a path component, so reject separators and traversal.
+validate_case_id() {
+  local id="${1:-}"
+  if [[ -z "$id" || "$id" == *..* || "$id" == */* || "$id" == *\\* ]]; then
+    usage_die "Invalid case id: use letters, digits, '.', '_' and '-', with no path separators or '..'"
+  fi
+}
+
 usage_die() {
   echo "$1" >&2
   exit 2
