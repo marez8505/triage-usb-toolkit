@@ -45,6 +45,9 @@ if (-not (Test-Path -LiteralPath $OutputRoot -PathType Container)) {
 }
 $CaseId = $CaseId.Trim()
 if ([string]::IsNullOrWhiteSpace($CaseId)) { throw "CaseId is required" }
+if ($CaseId -match '[\\/:*?"<>|]' -or $CaseId.Contains('..')) {
+    throw "CaseId contains path separators or '..' and is not allowed"
+}
 
 $RunTs   = Get-TsUtc
 $CaseDir = Join-Path $OutputRoot ("{0}_{1}" -f $CaseId, $RunTs)

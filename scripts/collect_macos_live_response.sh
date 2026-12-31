@@ -49,6 +49,7 @@ done
 
 [[ -n "$OUTPUT_ROOT" ]] || { print_help; usage_die "--output-root required"; }
 [[ -n "$CASE_ID"     ]] || { print_help; usage_die "--case-id required"; }
+validate_case_id "$CASE_ID"
 [[ -d "$OUTPUT_ROOT" ]] || usage_die "output-root not found: $OUTPUT_ROOT"
 
 RUN_TS="$(date -u +%Y%m%dT%H%M%SZ)"
